@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# SQLite databases
+*.db
+*.sqlite3
+backend/database/*.db
+backend/database/*.sqlite3
+
+# Environment Variables
+.env
+backend/.env
+
+# Uploads cache
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store

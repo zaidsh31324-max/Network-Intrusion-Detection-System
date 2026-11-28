@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI-Powered NIDS{% endblock %} | Security Operations Center</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-soc-dark text-soc-light">
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-soc-sidebar border-bottom border-soc-border sticky-top py-2">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{{ url_for('views.dashboard_view') }}">
+                <div class="shield-badge">
+                    <i class="fa-solid fa-shield-halved text-cyan"></i>
+                </div>
+                <span>AI-<span class="text-cyan">NIDS</span></span>
+                <span class="badge bg-cyan-subtle text-cyan text-xs ms-1 border border-cyan-dim">SOC v1.0</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fa-solid fa-bars text-soc-muted"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded-2 {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('views.dashboard_view') }}">
+                            <i class="fa-solid fa-gauge-high me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded-2 {% if active_page == 'prediction' %}active{% endif %}" href="{{ url_for('views.prediction_view') }}">
+                            <i class="fa-solid fa-crosshairs me-1"></i> Single Prediction
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded-2 {% if active_page == 'upload' %}active{% endif %}" href="{{ url_for('views.upload_view') }}">
+                            <i class="fa-solid fa-file-csv me-1"></i> CSV Batch Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded-2 {% if active_page == 'history' %}active{% endif %}" href="{{ url_for('views.history_view') }}">
+                            <i class="fa-solid fa-clock-rotate-left me-1"></i> Detection History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded-2 {% if active_page == 'about' %}active{% endif %}" href="{{ url_for('views.about_view') }}">
+                            <i class="fa-solid fa-circle-info me-1"></i> Model & Architecture
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="system-status-indicator d-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-soc-card border border-soc-border">
+                        <span class="status-pulse-dot"></span>
+                        <span class="text-xs font-mono text-soc-muted">MODEL: <strong class="text-emerald">ACTIVE</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container-fluid px-4 py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 bg-soc-sidebar border-top border-soc-border text-center text-soc-muted text-xs">
+        <div class="container">
+            <p class="mb-1">Simple AI-Powered Network Intrusion Detection System • Final Year Major Project (CSE-AIML)</p>
+            <span class="font-mono text-cyan-dim">Flask REST Backend • Scikit-Learn Engine • SQLite Database</span>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <!-- API Client -->
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

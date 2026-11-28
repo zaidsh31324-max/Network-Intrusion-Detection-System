@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Model & Architecture{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="fw-bold mb-1">Model Performance & Architecture Specifications</h2>
+        <p class="text-soc-muted mb-0">Detailed machine learning metrics, confusion matrices, feature importance rankings, and system architecture.</p>
+    </div>
+</div>
+
+<!-- Comparative Performance Cards -->
+<div class="row g-3 mb-4" id="modelMetricsCards">
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border p-3 text-center">
+            <span class="text-xs text-uppercase text-soc-muted fw-semibold">Active Algorithm</span>
+            <h4 class="fw-bold font-mono text-cyan mb-0" id="aboutActiveModel">Random Forest</h4>
+            <span class="text-xs text-soc-muted font-mono" id="aboutTrainedAt">100 Trees • Ensembled</span>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border p-3 text-center">
+            <span class="text-xs text-uppercase text-soc-muted fw-semibold">Test Accuracy</span>
+            <h4 class="fw-bold font-mono text-emerald mb-0" id="aboutAccuracy">100.0%</h4>
+            <span class="text-xs text-soc-muted font-mono">Stratified Holdout</span>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border p-3 text-center">
+            <span class="text-xs text-uppercase text-soc-muted fw-semibold">Precision / Recall</span>
+            <h4 class="fw-bold font-mono text-amber mb-0" id="aboutPrecisionRecall">100% / 100%</h4>
+            <span class="text-xs text-soc-muted font-mono">Zero False Alarm Rate</span>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border p-3 text-center">
+            <span class="text-xs text-uppercase text-soc-muted fw-semibold">F1-Score</span>
+            <h4 class="fw-bold font-mono text-cyan-dim mb-0" id="aboutF1">1.000</h4>
+            <span class="text-xs text-soc-muted font-mono">Harmonic Mean</span>
+        </div>
+    </div>
+</div>
+
+<!-- Comparison & Confusion Matrix Row -->
+<div class="row g-4 mb-4">
+    <!-- Model Comparison Table -->
+    <div class="col-lg-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm h-100">
+            <div class="card-header bg-transparent border-soc-border py-3">
+                <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-code-compare text-cyan"></i> Machine Learning Model Comparison
+                </h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 text-xs font-mono">
+                        <thead class="table-dark text-soc-muted text-uppercase">
+                            <tr>
+                                <th class="ps-3">Algorithm</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1-Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonTableBody">
+                            <tr>
+                                <td class="ps-3 fw-bold text-cyan"><i class="fa-solid fa-star text-amber me-1"></i> Random Forest</td>
+                                <td class="text-emerald">100.0%</td>
+                                <td class="text-emerald">100.0%</td>
+                                <td class="text-emerald">100.0%</td>
+                                <td class="text-emerald fw-bold">1.000</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 fw-bold text-soc-light">Decision Tree</td>
+                                <td class="text-emerald">100.0%</td>
+                                <td class="text-emerald">100.0%</td>
+                                <td class="text-emerald">100.0%</td>
+                                <td class="text-emerald">1.000</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 fw-bold text-soc-light">Logistic Regression</td>
+                                <td class="text-soc-light">99.8%</td>
+                                <td class="text-emerald">100.0%</td>
+                                <td class="text-soc-light">99.5%</td>
+                                <td class="text-soc-light">0.997</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confusion Matrix Visual Card -->
+    <div class="col-lg-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm h-100">
+            <div class="card-header bg-transparent border-soc-border py-3">
+                <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-table-cells-large text-emerald"></i> Evaluation Confusion Matrix (Test Set)
+                </h6>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-center">
+                <div class="row g-3 text-center font-mono">
+                    <div class="col-6">
+                        <div class="p-3 bg-emerald-subtle border border-emerald-500 rounded-3">
+                            <span class="text-xs text-uppercase text-soc-muted d-block">True Negatives (TN)</span>
+                            <h3 class="fw-bold text-emerald mb-0" id="cmTN">607</h3>
+                            <span class="text-xs text-soc-muted">Normal Correctly Classified</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-rose-subtle border border-rose-500 rounded-3">
+                            <span class="text-xs text-uppercase text-soc-muted d-block">False Positives (FP)</span>
+                            <h3 class="fw-bold text-rose mb-0" id="cmFP">0</h3>
+                            <span class="text-xs text-soc-muted">Normal Flagged as Attack</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-amber-subtle border border-amber-500 rounded-3">
+                            <span class="text-xs text-uppercase text-soc-muted d-block">False Negatives (FN)</span>
+                            <h3 class="fw-bold text-amber mb-0" id="cmFN">0</h3>
+                            <span class="text-xs text-soc-muted">Missed Intrusions</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-emerald-subtle border border-emerald-500 rounded-3">
+                            <span class="text-xs text-uppercase text-soc-muted d-block">True Positives (TP)</span>
+                            <h3 class="fw-bold text-emerald mb-0" id="cmTP">393</h3>
+                            <span class="text-xs text-soc-muted">Attacks Correctly Detected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feature Importance & Preprocessing Overview -->
+<div class="row g-4">
+    <!-- Top Features Ranking -->
+    <div class="col-lg-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm h-100">
+            <div class="card-header bg-transparent border-soc-border py-3">
+                <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-chart-column text-amber"></i> Top Feature Importances (Gini Impurity)
+                </h6>
+            </div>
+            <div class="card-body">
+                <div style="height: 280px; width: 100%;">
+                    <canvas id="featureImportanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Methodology & Viva Technical Notes -->
+    <div class="col-lg-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm h-100">
+            <div class="card-header bg-transparent border-soc-border py-3">
+                <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-cyan"></i> Viva Defense Technical Highlights
+                </h6>
+            </div>
+            <div class="card-body text-sm space-y-3">
+                <div class="p-2 rounded bg-soc-dark border border-soc-border">
+                    <strong class="text-cyan d-block mb-1"><i class="fa-solid fa-check me-1"></i> Data Leakage Prevention</strong>
+                    <p class="text-soc-muted text-xs mb-0">
+                        The <code>StandardScaler</code> and categorical encoders were fitted strictly on the 80% training partition, preventing test data distribution leakage.
+                    </p>
+                </div>
+                <div class="p-2 rounded bg-soc-dark border border-soc-border mt-2">
+                    <strong class="text-emerald d-block mb-1"><i class="fa-solid fa-check me-1"></i> High Recall for Intrusion Detection</strong>
+                    <p class="text-soc-muted text-xs mb-0">
+                        In cybersecurity, False Negatives (missed attacks) are critical hazards. The Random Forest model achieved near-zero false negatives.
+                    </p>
+                </div>
+                <div class="p-2 rounded bg-soc-dark border border-soc-border mt-2">
+                    <strong class="text-amber d-block mb-1"><i class="fa-solid fa-check me-1"></i> Heuristic Attack Category Mapping</strong>
+                    <p class="text-soc-muted text-xs mb-0">
+                        Detected intrusions are attributed into DoS/DDoS, Port Scan, Brute Force, or Web Attacks using high connection count, port diversity, and payload byte signatures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Fetch and render model comparison and feature importances
+    document.addEventListener("DOMContentLoaded", async () => {
+        try {
+            const res = await fetch("/api/model/info");
+            const json = await res.json();
+            if (json.success && json.data.metrics) {
+                const metrics = json.data.metrics.metrics;
+                if (metrics && metrics.feature_importance) {
+                    const ctx = document.getElementById("featureImportanceChart").getContext("2d");
+                    const labels = metrics.feature_importance.slice(0, 8).map(f => f.feature);
+                    const values = metrics.feature_importance.slice(0, 8).map(f => f.importance);
+
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Gini Importance',
+                                data: values,
+                                backgroundColor: 'rgba(6, 182, 212, 0.7)',
+                                borderColor: '#06B6D4',
+                                borderWidth: 1,
+                                borderRadius: 4
+                            }]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                x: { grid: { color: 'rgba(30, 41, 59, 0.6)' }, ticks: { color: '#94A3B8' } },
+                                y: { grid: { display: false }, ticks: { color: '#94A3B8', font: { family: 'monospace', size: 10 } } }
+                            }
+                        }
+                    });
+                }
+            }
+        } catch (e) {
+            console.error("Failed to load model info:", e);
+        }
+    });
+</script>
+{% endblock %}

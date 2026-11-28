@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold mb-1 d-flex align-items-center gap-2">
+            <span>Security Operations Dashboard</span>
+        </h2>
+        <p class="text-soc-muted mb-0">Real-time network traffic telemetry, intrusion classification, and threat analytics.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <button id="refreshDashboardBtn" class="btn btn-outline-cyan btn-sm">
+            <i class="fa-solid fa-arrows-rotate me-1" id="refreshIcon"></i> Refresh Telemetry
+        </button>
+    </div>
+</div>
+
+<!-- Top Statistics Metric Cards -->
+<div class="row g-3 mb-4">
+    <!-- Total Traffic -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-xs text-uppercase tracking-wider text-soc-muted fw-semibold">Total Analyzed Traffic</span>
+                    <div class="stat-icon-wrapper text-cyan bg-cyan-subtle">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold mb-1 font-mono" id="statTotalTraffic">0</h3>
+                <span class="text-xs text-soc-muted"><i class="fa-solid fa-server me-1"></i> Cumulative Packets/Flows</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Normal Traffic -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-xs text-uppercase tracking-wider text-soc-muted fw-semibold">Normal / Benign</span>
+                    <div class="stat-icon-wrapper text-emerald bg-emerald-subtle">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold mb-1 font-mono text-emerald" id="statNormalTraffic">0</h3>
+                <span class="text-xs text-soc-muted" id="statNormalPct"><i class="fa-solid fa-shield me-1"></i> 0% of Total</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Intrusions Detected -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-xs text-uppercase tracking-wider text-soc-muted fw-semibold">Intrusions / Attacks</span>
+                    <div class="stat-icon-wrapper text-rose bg-rose-subtle">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold mb-1 font-mono text-rose" id="statIntrusions">0</h3>
+                <span class="text-xs text-rose" id="statIntrusionPct"><i class="fa-solid fa-bug me-1"></i> 0% Threat Ratio</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Accuracy -->
+    <div class="col-xl-3 col-sm-6">
+        <div class="card bg-soc-card border-soc-border shadow-sm stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-xs text-uppercase tracking-wider text-soc-muted fw-semibold">ML Benchmark Accuracy</span>
+                    <div class="stat-icon-wrapper text-amber bg-amber-subtle">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold mb-1 font-mono text-amber" id="statAccuracy">98.4%</h3>
+                <span class="text-xs text-soc-muted"><i class="fa-solid fa-microchip me-1"></i> Random Forest Classifier</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <!-- Normal vs Intrusion Doughnut -->
+    <div class="col-lg-4">
+        <div class="card bg-soc-card border-soc-border shadow-sm h-100">
+            <div class="card-header bg-transparent border-soc-border py-3">
+                <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-cyan"></i> Traffic Classification Ratio
+                </h6>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-center align-items-center position-relative">
+                <div style="height: 250px; width: 100%;">
+                    <canvas id="trafficRatioChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attack Type Distribution Bar Chart -->
+    <div class="col-lg-5">
+        <div class="card bg-soc-card border-soc-border shadow-sm h-100">
+            <div class="card-header bg-transparent border-soc-border py-3">
+                <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-chart-simple text-rose"></i> Detected Attack Categories
+                </h6>
+            </div>
+            <div class="card-body">
+                <div style="height: 250px; width: 100%;">
+                    <canvas id="attackTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Level Breakdown -->
+    <div class="col-lg-3">
+        <div class="card bg-soc-card border-soc-border shadow-sm h-100">
+            <div class="card-header bg-transparent border-soc-border py-3">
+                <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-shield-virus text-amber"></i> Risk Level Tiers
+                </h6>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-center">
+                <div style="height: 250px; width: 100%;">
+                    <canvas id="riskDistributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Detection History Table -->
+<div class="card bg-soc-card border-soc-border shadow-sm">
+    <div class="card-header bg-transparent border-soc-border py-3 d-flex justify-content-between align-items-center">
+        <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+            <i class="fa-solid fa-list-check text-cyan"></i> Recent Detection Stream
+        </h6>
+        <a href="{{ url_for('views.history_view') }}" class="text-xs text-cyan text-decoration-none fw-semibold">
+            View All Logs <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 text-xs font-mono">
+                <thead class="table-dark text-soc-muted text-uppercase">
+                    <tr>
+                        <th class="ps-3">ID</th>
+                        <th>Timestamp</th>
+                        <th>Source IP</th>
+                        <th>Destination IP</th>
+                        <th>Protocol</th>
+                        <th>Service</th>
+                        <th>Classification</th>
+                        <th>Attack Type</th>
+                        <th>Confidence</th>
+                        <th>Risk Level</th>
+                    </tr>
+                </thead>
+                <tbody id="recentPredictionsTableBody">
+                    <tr>
+                        <td colspan="10" class="text-center py-4 text-soc-muted">
+                            <i class="fa-solid fa-spinner fa-spin me-2"></i> Loading recent telemetry...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}CSV Batch Analysis{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="fw-bold mb-1">Batch CSV Traffic Analysis</h2>
+        <p class="text-soc-muted mb-0">Upload network flow capture CSV files to perform mass intrusion detection, aggregate threat statistics, and export results.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="/data/sample_batch_test.csv" download="sample_batch_test.csv" class="btn btn-outline-cyan btn-sm">
+            <i class="fa-solid fa-download me-1"></i> Download Demo Test CSV
+        </a>
+    </div>
+</div>
+
+<!-- Upload Box Area -->
+<div class="card bg-soc-card border-soc-border shadow-sm mb-4">
+    <div class="card-body p-5 text-center">
+        <div id="dropZone" class="upload-dropzone p-5 rounded-3 border-2 border-dashed border-soc-border cursor-pointer">
+            <input type="file" id="csvFileInput" accept=".csv" class="d-none">
+            <div class="upload-icon mb-3">
+                <i class="fa-solid fa-cloud-arrow-up fa-3x text-cyan"></i>
+            </div>
+            <h5 class="fw-bold text-soc-light mb-1">Drag & Drop Network CSV File Here</h5>
+            <p class="text-soc-muted text-sm mb-3">or click to browse from your computer (Max: 16MB)</p>
+            <button type="button" class="btn btn-cyan btn-sm px-4 fw-semibold" onclick="document.getElementById('csvFileInput').click()">
+                <i class="fa-solid fa-folder-open me-1"></i> Select CSV File
+            </button>
+            <div id="selectedFileInfo" class="mt-3 text-xs font-mono text-cyan-dim d-none">
+                <i class="fa-solid fa-file-csv me-1"></i> <span id="selectedFileName">filename.csv</span>
+            </div>
+        </div>
+
+        <!-- Upload Progress Indicator -->
+        <div id="uploadProgressContainer" class="mt-4 d-none">
+            <div class="d-flex justify-content-between text-xs text-soc-muted mb-1 font-mono">
+                <span>Preprocessing flows & running AI inference...</span>
+                <span id="uploadProgressText">Processing...</span>
+            </div>
+            <div class="progress bg-soc-dark" style="height: 10px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-cyan" style="width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Batch Results Section (Hidden until uploaded) -->
+<div id="batchResultsSection" class="d-none">
+    <!-- Batch KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="card bg-soc-card border-soc-border p-3 text-center">
+                <span class="text-xs text-uppercase text-soc-muted fw-semibold">Processed Records</span>
+                <h3 class="fw-bold font-mono text-cyan mb-0" id="batchTotal">0</h3>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card bg-soc-card border-soc-border p-3 text-center">
+                <span class="text-xs text-uppercase text-soc-muted fw-semibold">Normal Traffic</span>
+                <h3 class="fw-bold font-mono text-emerald mb-0" id="batchNormal">0</h3>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card bg-soc-card border-soc-border p-3 text-center">
+                <span class="text-xs text-uppercase text-soc-muted fw-semibold">Intrusions Detected</span>
+                <h3 class="fw-bold font-mono text-rose mb-0" id="batchIntrusion">0</h3>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card bg-soc-card border-soc-border p-3 text-center">
+                <span class="text-xs text-uppercase text-soc-muted fw-semibold">Threat Percentage</span>
+                <h3 class="fw-bold font-mono text-amber mb-0" id="batchAttackPct">0%</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Table Card -->
+    <div class="card bg-soc-card border-soc-border shadow-sm mb-4">
+        <div class="card-header bg-transparent border-soc-border py-3 d-flex justify-content-between align-items-center">
+            <h6 class="fw-bold mb-0 text-soc-light d-flex align-items-center gap-2">
+                <i class="fa-solid fa-table-list text-cyan"></i> Detailed Batch Flow Predictions
+            </h6>
+            <button id="downloadResultsCsvBtn" class="btn btn-outline-emerald btn-sm">
+                <i class="fa-solid fa-file-arrow-down me-1"></i> Download Results as CSV
+            </button>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive" style="max-height: 450px;">
+                <table class="table table-hover align-middle mb-0 text-xs font-mono">
+                    <thead class="table-dark text-soc-muted text-uppercase sticky-top">
+                        <tr>
+                            <th class="ps-3">#</th>
+                            <th>Protocol</th>
+                            <th>Service</th>
+                            <th>Flag</th>
+                            <th>Src Bytes</th>
+                            <th>Dst Bytes</th>
+                            <th>Prediction</th>
+                            <th>Attack Type</th>
+                            <th>Confidence</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="batchTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

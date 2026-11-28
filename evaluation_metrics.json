@@ -1,0 +1,388 @@
+{
+    "active_model": "Random Forest",
+    "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "confusion_matrix": {
+            "matrix": [
+                [
+                    609,
+                    0
+                ],
+                [
+                    0,
+                    391
+                ]
+            ],
+            "true_negative": 609,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 391
+        },
+        "classification_report": {
+            "Normal": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 609.0
+            },
+            "Intrusion": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 391.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 1000.0
+            },
+            "weighted avg": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 1000.0
+            }
+        },
+        "feature_importance": [
+            {
+                "feature": "count",
+                "importance": 0.2687
+            },
+            {
+                "feature": "dst_bytes",
+                "importance": 0.1928
+            },
+            {
+                "feature": "src_bytes",
+                "importance": 0.1312
+            },
+            {
+                "feature": "srv_count",
+                "importance": 0.1103
+            },
+            {
+                "feature": "dst_host_count",
+                "importance": 0.0872
+            },
+            {
+                "feature": "duration",
+                "importance": 0.0548
+            },
+            {
+                "feature": "same_srv_rate",
+                "importance": 0.0433
+            },
+            {
+                "feature": "dst_host_same_srv_rate",
+                "importance": 0.0264
+            },
+            {
+                "feature": "flag_sf",
+                "importance": 0.0246
+            },
+            {
+                "feature": "dst_host_srv_count",
+                "importance": 0.0115
+            },
+            {
+                "feature": "diff_srv_rate",
+                "importance": 0.0111
+            },
+            {
+                "feature": "protocol_type_tcp",
+                "importance": 0.0097
+            },
+            {
+                "feature": "dst_host_diff_srv_rate",
+                "importance": 0.0082
+            },
+            {
+                "feature": "service_http",
+                "importance": 0.0052
+            },
+            {
+                "feature": "flag_rsto",
+                "importance": 0.004
+            }
+        ]
+    },
+    "comparison": {
+        "Random Forest": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "confusion_matrix": {
+                "matrix": [
+                    [
+                        609,
+                        0
+                    ],
+                    [
+                        0,
+                        391
+                    ]
+                ],
+                "true_negative": 609,
+                "false_positive": 0,
+                "false_negative": 0,
+                "true_positive": 391
+            },
+            "classification_report": {
+                "Normal": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 609.0
+                },
+                "Intrusion": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 391.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                },
+                "weighted avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                }
+            },
+            "feature_importance": [
+                {
+                    "feature": "count",
+                    "importance": 0.2687
+                },
+                {
+                    "feature": "dst_bytes",
+                    "importance": 0.1928
+                },
+                {
+                    "feature": "src_bytes",
+                    "importance": 0.1312
+                },
+                {
+                    "feature": "srv_count",
+                    "importance": 0.1103
+                },
+                {
+                    "feature": "dst_host_count",
+                    "importance": 0.0872
+                },
+                {
+                    "feature": "duration",
+                    "importance": 0.0548
+                },
+                {
+                    "feature": "same_srv_rate",
+                    "importance": 0.0433
+                },
+                {
+                    "feature": "dst_host_same_srv_rate",
+                    "importance": 0.0264
+                },
+                {
+                    "feature": "flag_sf",
+                    "importance": 0.0246
+                },
+                {
+                    "feature": "dst_host_srv_count",
+                    "importance": 0.0115
+                },
+                {
+                    "feature": "diff_srv_rate",
+                    "importance": 0.0111
+                },
+                {
+                    "feature": "protocol_type_tcp",
+                    "importance": 0.0097
+                },
+                {
+                    "feature": "dst_host_diff_srv_rate",
+                    "importance": 0.0082
+                },
+                {
+                    "feature": "service_http",
+                    "importance": 0.0052
+                },
+                {
+                    "feature": "flag_rsto",
+                    "importance": 0.004
+                }
+            ]
+        },
+        "Decision Tree": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "confusion_matrix": {
+                "matrix": [
+                    [
+                        609,
+                        0
+                    ],
+                    [
+                        0,
+                        391
+                    ]
+                ],
+                "true_negative": 609,
+                "false_positive": 0,
+                "false_negative": 0,
+                "true_positive": 391
+            },
+            "classification_report": {
+                "Normal": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 609.0
+                },
+                "Intrusion": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 391.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                },
+                "weighted avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1000.0
+                }
+            },
+            "feature_importance": [
+                {
+                    "feature": "count",
+                    "importance": 0.9043
+                },
+                {
+                    "feature": "src_bytes",
+                    "importance": 0.0853
+                },
+                {
+                    "feature": "dst_bytes",
+                    "importance": 0.0094
+                },
+                {
+                    "feature": "service_smtp",
+                    "importance": 0.001
+                },
+                {
+                    "feature": "flag_rej",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "service_other",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "flag_sf",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "service_private",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "flag_s0",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "flag_rsto",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "flag_sh",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "service_dns",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "service_ftp",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "service_ssh",
+                    "importance": 0.0
+                },
+                {
+                    "feature": "service_https",
+                    "importance": 0.0
+                }
+            ]
+        },
+        "Logistic Regression": {
+            "accuracy": 0.998,
+            "precision": 1.0,
+            "recall": 0.9949,
+            "f1_score": 0.9974,
+            "confusion_matrix": {
+                "matrix": [
+                    [
+                        609,
+                        0
+                    ],
+                    [
+                        2,
+                        389
+                    ]
+                ],
+                "true_negative": 609,
+                "false_positive": 0,
+                "false_negative": 2,
+                "true_positive": 389
+            },
+            "classification_report": {
+                "Normal": {
+                    "precision": 0.9967266775777414,
+                    "recall": 1.0,
+                    "f1-score": 0.9983606557377049,
+                    "support": 609.0
+                },
+                "Intrusion": {
+                    "precision": 1.0,
+                    "recall": 0.9948849104859335,
+                    "f1-score": 0.9974358974358974,
+                    "support": 391.0
+                },
+                "accuracy": 0.998,
+                "macro avg": {
+                    "precision": 0.9983633387888706,
+                    "recall": 0.9974424552429668,
+                    "f1-score": 0.9978982765868012,
+                    "support": 1000.0
+                },
+                "weighted avg": {
+                    "precision": 0.9980065466448445,
+                    "recall": 0.998,
+                    "f1-score": 0.9979990752416982,
+                    "support": 1000.0
+                }
+            },
+            "feature_importance": []
+        }
+    }
+}
